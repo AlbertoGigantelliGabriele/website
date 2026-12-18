@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>S.O.I.A. — Strategic Intelligence &amp; Applied AI</title>
+<style>
+:root{
+ color-scheme:light; --paper:#f6f5ee;--ink:#123b2b;--muted:#485e54;--accent:#876024;
+ --gold:#bd9146;--line:#c8cec1;--panel:#fffef9;--dark:#113b2c;--pale:#e7ebdf;
+ --serif:Georgia,'Times New Roman',serif;--mono:'SFMono-Regular',Consolas,monospace;
+ --bar:78px;--gutter:clamp(20px,5.7vw,100px)
+}
+:root[data-theme=dark]{color-scheme:dark;--paper:#0c1e19;--ink:#f4f3e7;--muted:#b9c9bf;--accent:#e0bb76;--gold:#e0bb76;--line:#384d43;--panel:#152b23;--pale:#253c31;--dark:#092119}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button{border:none;background:none;cursor:pointer;padding:0}
+button,a,input,textarea,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.wrap{width:min(calc(100% - 2 * var(--gutter)),1390px);margin:auto}
+.skip{position:fixed;top:-150px;background:var(--panel);padding:14px;z-index:10}
+.skip:focus{top:10px;left:10px}
+header{height:var(--bar);position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.row,nav,.tools,.actions,.spread{display:flex;align-items:center}
+.row,.spread{justify-content:space-between}
+.row{height:100%;gap:16px}
+.logo{font:normal 30px var(--serif);letter-spacing:-.06em;white-space:nowrap}
+nav{gap:clamp(18px,3vw,54px);font-size:15px}
+nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:6px}
+.tools{gap:10px}
+.tool{height:44px;min-width:40px;display:grid;place-items:center;font:600 14px var(--mono)}
+.tool:hover{color:var(--accent)}
+#menu{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:22px;font-size:15px;font-weight:550;min-height:54px;padding:13px 23px;border:1px solid transparent;border-radius:4px;background:var(--ink);color:var(--paper);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.small{min-height:44px;padding:9px 16px;gap:16px}
+.arrow{font:21px/1 Arial}
+.label,.eyebrow{font:500 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.eyebrow{display:flex;gap:14px;align-items:center;color:var(--accent)}
+.eyebrow:before{content:"";width:34px;height:1px;background:currentColor;flex:none}
+h1,h2,h3,blockquote{font-family:var(--serif);font-weight:400;line-height:1.04;letter-spacing:-.047em;text-wrap:balance}
+h1{font-size:clamp(66px,7.55vw,118px);margin:30px 0 24px;line-height:.98}
+h1 em{color:var(--accent)}
+h2{font-size:clamp(42px,4.7vw,78px);margin:22px 0 30px}
+h3{font-size:clamp(30px,2.7vw,45px);letter-spacing:-.035em}
+.lead{font-size:clamp(18px,1.42vw,23px);line-height:1.55;color:var(--muted);max-width:45ch}
+.hero{overflow:hidden}
+.hero .wrap{position:relative;display:grid;grid-template-columns:52% 48%;align-items:center;min-height:clamp(590px,76svh,860px);padding-block:clamp(64px,6.6vw,112px)}
+.hero article{position:relative;z-index:1}
+.hero p.lead{max-width:39ch}
+.actions{margin-top:36px;gap:16px 30px;flex-wrap:wrap}
+.link{display:inline-flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--gold);font-size:15px;font-weight:550}
+.art{position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center}
+#loom{width:119%;max-width:none;flex:none;overflow:visible;margin-left:4%;color:var(--ink)}
+.art figcaption{position:absolute;bottom:-24px;right:0;color:var(--muted);display:flex;gap:18px;align-items:center;font-size:11px}
+#motion{border:1px solid var(--line);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
+section.block{padding-block:clamp(68px,8vw,130px)}
+.forest{background:var(--dark);color:#f7f5eb;--accent:#ebc684;--muted:#ccdbd0;--line:#466357}
+.demo,.split{display:grid;grid-template-columns: .87fr 1.13fr;gap:clamp(36px,7vw,118px)}
+.choice{width:100%;display:flex;align-items:center;gap:18px;text-align:left;border-top:1px solid var(--line);color:var(--muted);padding:20px 0;font-size:clamp(17px,1.42vw,23px)}
+.choice:last-child{border-bottom:1px solid var(--line)}
+.choice b{margin-left:auto;font-weight:400}
+.choice[aria-pressed=true],.choice:hover{color:var(--accent)}
+.choice[aria-pressed=true] b{transform:rotate(45deg)}
+.example{border:1px solid var(--line);padding:clamp(22px,3.3vw,56px);background:#ffffff06;align-self:center;border-radius:6px}
+.example h3{margin:18px 0 28px}
+.example .label,.result .label{color:var(--accent)}
+.example p{color:var(--muted);margin:6px 0 16px}
+.example .link{margin-top:16px}
+.switch{display:inline-flex;border:1px solid var(--line);border-radius:30px;padding:4px;max-width:100%;margin-bottom:20px}
+.switch button{padding:9px 18px;font-size:14px;border-radius:24px;min-height:42px}
+.switch [aria-pressed=true]{background:#e8c588;color:#102f24}
+.data{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 24px;gap:1px;background:var(--line);border:1px solid var(--line)}
+.data div{background:var(--dark);padding:16px 10px;text-align:center;min-width:0}
+.data dt{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.data dd{font:26px var(--serif);margin-top:8px;overflow-wrap:anywhere}
+#calc h2{max-width:18ch}
+#calc .split{grid-template-columns:1fr 1fr;align-items:start}
+.sliders{margin-top:34px}
+.slider{display:block;border-top:1px solid var(--line);padding:14px 0 6px}
+.slider span{gap:8px}
+
+input[type=range]{margin:0;width:100%;accent-color:var(--accent);height:34px;cursor:pointer}
+.result{padding:clamp(24px,3.5vw,56px);border-radius:6px;position:sticky;top:calc(var(--bar) + 22px)}
+#value{font:clamp(40px,5.2vw,86px)/1.2 var(--serif);letter-spacing:-.055em;overflow-wrap:anywhere;display:block;margin:10px 0 6px}
+#hours{font-size:19px}
+#chart{display:flex;gap:3px;margin:32px 0 12px;height:58px}
+#chart i{flex:1;background:var(--line)}
+
+.note,small{font-size:14px;color:var(--muted);line-height:1.55}
+.result .btn{margin-top:26px;background:#f6f5ee;color:#123b2b}
+details{border-block-start:1px solid var(--line);margin-top:22px}
+summary{cursor:pointer;padding:16px 0;font-weight:550}
+details p{padding-bottom:12px}
+#method{background:var(--pale)}
+.steps{counter-reset:method;list-style:none;padding:0;margin:46px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.steps li{border-top:1px solid var(--line);padding-top:18px}
+.steps li:before{counter-increment:method;content:counter(method,decimal-leading-zero);font:14px var(--mono);color:var(--accent)}
+.steps h3{margin:20px 0 14px;font-size:30px}
+.steps p, #contact p{color:var(--muted)}
+blockquote{font-size:clamp(32px,3.2vw,52px);border-top:1px solid var(--line);margin:62px 0 0;padding-top:42px}
+form{display:grid;gap:22px}
+.field{display:grid;gap:8px;font-size:15px;font-weight:550}
+.field input,textarea{background:var(--panel);border:1px solid var(--line);border-radius:4px;width:100%;padding:14px;font-size:16px;font-weight:400;min-width:0}
+textarea{resize:vertical;min-height:146px}
+#summary{border-left:3px solid var(--gold);padding-left:16px}
+#brief{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--pale);padding:20px}
+[hidden]{display:none!important}
+footer{padding:30px 0;border-top:1px solid var(--line)}
+footer .spread{flex-wrap:wrap;gap:18px}
+@media(max-width:1050px){
+ .hero .wrap{grid-template-columns:55% 45%}
+ .demo,.split{gap:32px}
+ .steps{grid-template-columns:1fr 1fr}
+ .hero .actions{gap:12px 18px}
+ .hero .btn{padding-inline:16px}
+ .hero .lead{max-width:34ch!important}
+}
+@media(max-width:900px){
+ #menu{display:grid}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:10px var(--gutter) 26px;border-bottom:1px solid var(--line)}
+ nav.open{display:grid;gap:0}
+ nav a{padding:14px 0;border-top:1px solid var(--line)}
+ .demo,.split,#calc .split{grid-template-columns:1fr}
+ .result{position:static}
+ .hero .wrap{grid-template-columns:1fr;min-height:auto;padding-top:56px;padding-bottom:38px}
+ h1{font-size:clamp(52px,11vw,86px)}
+ .art{margin-top:12px;flex-direction:column}
+ #loom{width:min(116%,590px);margin:0}
+ .art figcaption{position:static;align-self:flex-end;margin-top:-18px}
+ .hero .lead{max-width:46ch!important}
+ .hero .actions{margin-top:26px}
+ :root{--bar:68px}
+}
+@media(max-width:580px){
+ .tools{gap:2px}.tools .btn{display:none}
+ .eyebrow{font-size:10px;gap:9px}.eyebrow:before{width:20px}
+ .logo{font-size:26px}
+ .steps{grid-template-columns:1fr}
+ .steps h3{margin:8px 0}
+ .actions .btn,.actions .link{font-size:14px;gap:9px}
+ .actions .btn{min-height:48px;padding-inline:12px}
+ h1{margin:24px 0 18px;font-size:clamp(43px,12.7vw,68px)}
+ .data dd{font-size:20px}.data div{padding:12px 4px}.data dt{font-size:12px}
+ .switch button{padding:8px 12px}
+ .result .btn{padding-inline:12px;gap:10px;width:100%}
+ .label{font-size:11px}
+ .art figcaption{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+#weave{transform-origin:330px 275px;animation:rotate 34s ease-in-out infinite alternate paused}
+@keyframes rotate{from{transform:rotate(-9deg)}to{transform:rotate(12deg)}}
+@media(min-width:901px){nav a:last-child{display:none}}
+#attached{white-space:pre-line}
+#brief{scroll-margin-top:24px}
+.slider strong{font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
+#problem{scroll-margin-top:12px}
+#value{font-size:clamp(34px,4.7vw,80px)}
+@media(max-width:900px){#value{font-size:clamp(28px,7vw,62px)}}
+@media(max-width:380px){.hero .actions{align-items:flex-start;flex-direction:column}.hero .actions .btn{width:100%}}
+#value.long{font-size:clamp(27px,3.55vw,58px)}
+@media(max-width:900px){#value.long{font-size:clamp(24px,6.6vw,50px)}}
+@media(min-width:901px) and (max-width:1120px){.hero .lead{max-width:32ch!important}}
+@media(max-width:350px){.data{grid-template-columns:1fr}.data div{display:flex;align-items:center;justify-content:space-between;padding:10px}.data dd{margin:0}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main" data-t="skip"></a>
+<header><div class="wrap row">
+ <a href="#top" class="logo">S.O.I.A.</a>
+ <nav id="nav">
+  <a href="#examples" data-t="cases"></a><a href="#calc" data-t="estimate"></a>
+  <a href="#method" data-t="method"></a><a href="#contact" data-t="contact"></a>
+ </nav>
+ <div class="tools">
+  <button id="lang" class="tool"></button>
+  <button id="theme" class="tool"></button>
+  <a class="btn small" href="#contact"><span data-t="talk"></span><span class="arrow" aria-hidden="true">↗</span></a>
+  <button id="menu" class="tool" aria-controls="nav" aria-expanded="false">
+   <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8H22M2 16H22" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+ </div>
+</div></header>
+<main id="main">
+ <noscript>Attiva JavaScript per esplorare la demo. Enable JavaScript to explore this demo.</noscript>
+ <section class="hero"><div class="wrap">
+  <article>
+   <div class="eyebrow" data-t="tag"></div>
+   <h1><span data-t="question"></span><br><em data-t="emphasis"></em></h1>
+   <p class="lead" data-t="intro"></p>
+   <div class="actions">
+    <a class="btn" href="#examples"><span data-t="see"></span><span class="arrow" aria-hidden="true">↓</span></a>
+    <a class="link" href="#calc"><span data-t="try"></span><span class="arrow" aria-hidden="true">↗</span></a>
+   </div>
+  </article>
+  <figure class="art">
+   <svg id="loom" viewBox="0 0 660 550" aria-hidden="true" fill="none">
+    <g stroke="currentColor" opacity=".23" stroke-width=".8">
+     <circle cx="330" cy="275" r="248" stroke-dasharray="2 5"/>
+     <circle cx="330" cy="275" r="178"/>
+     <path d="M30 275H630M330 12V538" stroke-dasharray="4 6"/>
+     <path d="M77 63h14m-7-7v14M569 63h14m-7-7v14M77 487h14m-7-7v14M569 487h14m-7-7v14"/>
+    </g>
+    <g id="weave" stroke="currentColor" stroke-width="1.05"></g>
+    <g stroke="var(--gold)" transform="rotate(-32 330 275)">
+     <ellipse cx="330" cy="275" rx="316" ry="113" stroke-width="1.4"/>
+     <circle cx="646" cy="275" r="6" fill="var(--gold)"/>
+     <circle cx="646" cy="275" r="12"/>
+    </g>
+    <circle cx="330" cy="275" r="4" fill="var(--gold)"/>
+   </svg>
+   <figcaption class="label"><span data-t="fig"></span><button id="motion"></button></figcaption>
+  </figure>
+ </div></section>
+ <section class="forest block" id="examples"><div class="wrap demo">
+  <div>
+   <p class="eyebrow" data-t="cases"></p><h2 data-t="which"></h2>
+   <div id="options"></div>
+  </div>
+  <article class="example">
+   <span class="label" data-t="illustration"></span>
+   <h3 id="exampleTitle"></h3>
+   <div class="switch">
+    <button id="before" data-t="before"></button>
+    <button id="after" data-t="after"></button>
+   </div>
+   <div aria-live="polite" aria-atomic="true">
+    <dl id="data" class="data"></dl>
+    <strong id="action"></strong><p id="description"></p>
+   </div>
+   <a class="link" id="useCase" href="#contact"><span data-t="similar"></span><span class="arrow" aria-hidden="true">↗</span></a>
+  </article>
+ </div></section>
+ <section id="calc" class="block"><div class="wrap">
+  <div class="eyebrow" data-t="estimate"></div>
+  <h2 data-t="howMuch"></h2>
+  <div class="split">
+   <div>
+    <p class="lead" data-t="adjust"></p>
+    <div class="sliders" id="ranges"></div>
+    <button class="link" id="reset" data-t="reset"></button>
+   </div>
+   <div class="result forest">
+    <div class="label" data-t="annual"></div>
+    <div aria-live="polite" aria-atomic="true"><strong id="value"></strong><p id="hours"></p></div>
+    <div id="chart" aria-hidden="true"></div>
+    <p id="ratio" class="note"></p>
+    <details><summary data-t="formula"></summary><p id="math"></p></details>
+    <p class="note" data-t="caution"></p>
+    <a class="btn" href="#contact" id="useEstimate"><span data-t="include"></span><span class="arrow" aria-hidden="true">↗</span></a>
+   </div>
+  </div>
+ </div></section>
+ <section class="block" id="method"><div class="wrap">
+  <div class="eyebrow" data-t="method"></div>
+  <h2 data-t="how"></h2>
+  <p class="lead" data-t="about"></p>
+  <ol class="steps" id="steps"></ol>
+  <blockquote data-t="vision"></blockquote>
+ </div></section>
+ <section class="block" id="contact"><div class="wrap split">
+  <div>
+   <div class="eyebrow" data-t="contact"></div><h2 data-t="ask"></h2>
+   <p class="lead" data-t="prompt"></p>
+  </div>
+  <form id="form" autocomplete="off">
+   <div id="summary" hidden><p id="attached"></p><button class="link" type="button" id="remove" data-t="remove"></button></div>
+   <label class="field"><span data-t="name"></span><input id="name" maxlength="100" required pattern=".*\S.*"></label>
+   <label class="field"><span data-t="email"></span><input id="email" type="email" maxlength="200" required></label>
+   <label class="field"><span data-t="problem"></span><textarea id="problem" maxlength="2500" required></textarea></label>
+   <small data-t="local"></small>
+   <button class="btn" type="submit" data-t="prepare"></button>
+   <div id="preview" hidden>
+    <p id="brief" tabindex="-1"></p>
+    <button type="button" id="copy" class="link" data-t="copy"></button>
+    <small role="status" id="status"></small>
+   </div>
+  </form>
+ </div></section>
+</main>
+<footer><div class="wrap spread">
+ <a href="#top" class="logo">S.O.I.A.</a>
+ <small>© 2026 Strategic Intelligence &amp; Applied AI</small>
+ <a href="#top" data-t="back"></a>
+</div></footer>
+<script>
+'use strict';
+const copy = {
+ skip:['Vai al contenuto','Skip to content'],
+ cases:['Casi d’uso','Use cases'], estimate:['Simulatore','Calculator'], method:['Metodo','Approach'],
+ contact:['Contatti','Contact'], talk:['Parliamone','Get in touch'], menu:['Menu di navigazione','Navigation menu'],
+ tag:['Consulenza strategica · IA applicata','Strategic intelligence · Applied AI'],
+ question:['Dove serve','Where does'], emphasis:['davvero l’IA?','AI pay off?'],
+ intro:['Aiutiamo le aziende a capire quali attività automatizzare, quanto tempo possono recuperare e quando conviene lasciare le cose come sono.','We help businesses decide what to automate, how much time they could free up and when to leave a process alone.'],
+ see:['Esplora gli esempi','Explore examples'], try:['Stima il beneficio','Estimate the value'],
+ fig:['Fig. 01  /  Trame di dati','Fig. 01  /  Data weave'],
+ pause:['Ferma animazione','Pause animation'], play:['Avvia animazione','Play animation'],
+ dark:['Usa tema scuro','Use dark theme'], light:['Usa tema chiaro','Use light theme'],
+ which:['Quale attività ti rallenta?','What slows you down?'],
+ illustration:['Esempio con dati simulati','Example with simulated data'],
+ before:['Oggi','Today'], after:['Con S.O.I.A.','With S.O.I.A.'],
+ similar:['Ho un problema simile','I have a similar problem'],
+ howMuch:['Quanto vale il tempo che puoi recuperare?','What is that time worth?'],
+ adjust:['Scegli una singola attività ripetitiva. Adatta i valori di esempio al tuo team.','Pick one repetitive task. Adjust the sample values to match your team.'],
+ reset:['Ripristina l’esempio','Reset example'],
+ annual:['Valore lordo annuo del tempo','Annual gross value of time'],
+ formula:['Come si calcola?','How is this calculated?'],
+ caution:['Stima indicativa. Le ore liberate hanno valore se vengono riutilizzate. Il calcolo esclude i costi di sviluppo, gestione e controllo.','Illustrative estimate. Freed hours have value if put to use. Development, maintenance and oversight costs are excluded.'],
+ include:['Aggiungi alla richiesta','Include in my enquiry'],
+ how:['Prima il problema, poi la tecnologia.','Start with the problem.'],
+ about:['S.O.I.A. unisce consulenza strategica e sviluppo di sistemi di IA. Partiamo da un processo della tua azienda e lavoriamo con le persone che lo conoscono meglio.','S.O.I.A. combines strategy consulting and AI development. We start with one business process and work with the people who know it best.'],
+ vision:['“L’IA dovrebbe rendere le persone più capaci, non dipendenti.”','“AI should make people more capable, not more dependent.”'],
+ ask:['Da dove iniziamo?','Where shall we start?'],
+ prompt:['Raccontaci come svolgete oggi un’attività, dove perdete tempo e cosa vorreste migliorare. Per esempio, quante fatture controllate a mano ogni settimana?','Tell us how a task works today, where you lose time and what you want to improve. For instance, how many invoices do you check manually each week?'],
+ remove:['Rimuovi allegati','Remove context'],
+ name:['Nome','Name'],email:['Email','Email'],problem:['Cosa vorresti migliorare?','What would you like to improve?'],
+ local:['Prototipo · Usa dati di prova. Puoi rileggere e copiare la bozza. Nessun dato viene inviato o salvato dal sito.','Prototype · Use sample data. Review and copy the draft. The site does not send or store your entries.'],
+ prepare:['Prepara la bozza','Prepare draft'],copy:['Copia il testo','Copy text'],
+ copied:['Testo copiato.','Text copied.'],manual:['Seleziona il testo e copialo manualmente.','Select the text and copy it manually.'],
+ empty:['Descrivi brevemente il problema.','Describe the problem briefly.'],
+ back:['Torna in alto ↑','Back to top ↑']
+};
+
+const scenarios = [
+ [
+  {title:'Controllare le fatture',heading:'Una fattura, due importi',
+   values:[['Ordine','1.200 €'],['Fattura','1.260 €'],['Scarto','+60 €']],
+   modes:[['Confronto manuale','Apri il PDF, cerchi l’ordine e confronti le righe. Per capire l’origine dei 60 € in più, devi leggere anche le note.'],
+          ['Controllo mirato','Il sistema abbina i documenti e segnala 60 € di trasporto assenti dall’ordine. Chi approva vede la riga da verificare prima del pagamento.']]},
+  {title:'Checking invoices',heading:'One invoice, two totals',
+   values:[['Order','€1,200'],['Invoice','€1,260'],['Difference','+€60']],
+   modes:[['Manual comparison','Open the PDF, find the order and compare each line. Read the notes to explain the extra €60.'],
+          ['Targeted review','The system matches the documents and flags a €60 shipping charge missing from the order. The approver sees the exact line to review before payment.']]}
+ ],
+ [
+  {title:'Pianificare le scorte',heading:'Il prossimo ordine arriverà in tempo?',
+   values:[['Disponibili','90 pz'],['Uso medio','15 / gg'],['Consegna','8 gg']],
+   modes:[['Verifica a fine settimana','Ogni venerdì aggiorni il foglio degli acquisti. Se il ritmo resta costante, i 90 pezzi finiranno in sei giorni.'],
+          ['Avviso di scopertura','Il sistema confronta consumi e tempi di consegna. Per coprire i due giorni mancanti servono 30 pezzi. Il responsabile decide se anticipare la consegna.']]},
+  {title:'Planning inventory',heading:'Will the order arrive in time?',
+   values:[['In stock','90 units'],['Daily use','15 units'],['Delivery','8 days']],
+   modes:[['Weekly check','Every Friday you update the purchasing spreadsheet. At the current rate, 90 units will last six days.'],
+          ['Shortage alert','The system compares usage with lead times. The two-day gap requires 30 units. The buyer decides whether to expedite delivery.']]}
+ ],
+ [
+  {title:'Scegliere i progetti IA',heading:'Quale idea merita una prova?',
+   values:[['Proposte','3'],['Dati pronti','2'],['Testabile','1']],
+   modes:[['Priorità incerte','Vendite, assistenza e finanza propongono tre strumenti diversi. I benefici sono descritti in modi diversi e manca un criterio di scelta.'],
+          ['Una prova misurabile','Due team hanno dati disponibili. Solo l’assistenza ha anche una misura di partenza. Si prova lo smistamento dei ticket, misurando tempo ed errori prima di estenderlo.']]},
+  {title:'Choosing AI projects',heading:'Which idea is worth a trial?',
+   values:[['Proposals','3'],['Data ready','2'],['Testable','1']],
+   modes:[['Unclear priorities','Sales, support and finance propose three different tools. The benefits are described differently and there is no common selection rule.'],
+          ['A measurable trial','Two teams have data. Only support also has a baseline. Start with ticket routing and measure time and errors before expanding.']]}
+ ]
+];
+
+const steps = [
+ [['Diagnosi','Seguiamo il lavoro sul campo. Misuriamo tempi, errori e passaggi manuali.'],['Diagnosis','We follow the work on the ground and measure time, errors and manual steps.']],
+ [['Progettazione','Confrontiamo costi e benefici. Se basta una regola semplice, ci fermiamo lì.'],['Design','We compare costs and benefits. When a simple rule is enough, we stop there.']],
+ [['Sviluppo','Proviamo la soluzione su un campione e la integriamo con gli strumenti che usi già.'],['Development','We test on a sample and integrate with the tools you already use.']],
+ [['Autonomia','Consegniamo documentazione e formiamo il team a controllare i risultati.'],['Handover','We provide documentation and train your team to monitor results.']]
+];
+const $ = id => document.getElementById(id);
+const make = (tag, text='') => {
+ const node = document.createElement(tag);
+ node.textContent = text;
+ return node;
+};
+let lang = /^it\b/i.test(navigator.language) ? 0 : 1;
+let selected = 0, mode = 1, attachedCase = null, attachedEstimate = null;
+const t = key => copy[key][lang];
+const locale = () => lang ? 'en-GB' : 'it-IT';
+const num = n => n.toLocaleString(locale(),{maximumFractionDigits:3});
+const money = n => n.toLocaleString(locale(),{style:'currency',currency:'EUR', maximumFractionDigits:2, minimumFractionDigits:0});
+function label(el, text){
+ el.title = text;
+ el.setAttribute('aria-label', text);
+}
+
+function closeMenu(){
+ $('nav').classList.remove('open');
+ $('menu').setAttribute('aria-expanded','false');
+}
+$('menu').onclick = () => {
+ const open = $('nav').classList.toggle('open');
+ $('menu').setAttribute('aria-expanded',String(open));
+ if(open) $('nav').querySelector('a').focus();
+};
+document.addEventListener('keydown', e => {
+ if(e.key==='Escape' && $('nav').classList.contains('open')){
+  closeMenu();
+  $('menu').focus();
+ }
+});
+document.addEventListener('click', e => {
+ if(!e.target.closest('#menu')) closeMenu();
+});
+document.addEventListener('focusin', e => {
+ if(!e.target.closest('header')) closeMenu();
+});
+matchMedia('(max-width:900px)').addEventListener('change',closeMenu);
+
+let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+function paintTheme(){
+ document.documentElement.dataset.theme = dark?'dark':'light';
+ label($('theme'),t(dark?'light':'dark'));
+ $('theme').innerHTML = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">'+
+ (dark ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>' : '<path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/>') + '</svg>';
+}
+$('theme').onclick = () => { dark=!dark; paintTheme() };
+
+// A family of elliptical cross-sections around a twisted loop.
+// Only the enclosing SVG group moves. No continuous animation loop in JS.
+function drawWeave(){
+ const group = $('weave');
+ for(let i=0;i<148;i++){
+  const u=i/148*2*Math.PI;
+  const x=330 + 173*Math.cos(u) + 19*Math.sin(2*u);
+  const y=275 + 127*Math.sin(u) - 48*Math.sin(2*u+.65);
+  const a=98 + 24*Math.sin(3*u-.45);
+  const b=38 + 28*Math.cos(2*u+.3);
+  const ring=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+  const attrs={cx:x,cy:y,rx:a,ry:b,transform:'rotate('+(u*180/Math.PI*1.5+35)+' '+x+' '+y+')',opacity:.68+.24*Math.cos(u)};
+  if(i>=84 && i<104) attrs.stroke='var(--gold)';
+  for(const [k,v] of Object.entries(attrs)) ring.setAttribute(k,v);
+  group.append(ring);
+ }
+}
+drawWeave();
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let moving=!reduced.matches, inView=true;
+function paintMotion(){
+ $('weave').style.animationPlayState = moving && inView && !document.hidden ? 'running':'paused';
+ $('motion').textContent=moving?'Ⅱ':'▷';
+ label($('motion'),t(moving?'pause':'play'));
+}
+$('motion').onclick=()=>{moving=!moving;paintMotion()};
+reduced.addEventListener('change',()=>{moving=!reduced.matches;paintMotion()});
+document.addEventListener('visibilitychange',paintMotion);
+if('IntersectionObserver' in window){
+ new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;paintMotion()}).observe($('loom'));
+}
+
+const choices=scenarios.map((_,i)=>{
+ const btn=make('button');
+ btn.className='choice';
+ const number=make('span','0'+(i+1)), arrow=make('b','↗');
+ number.className='label';
+ arrow.setAttribute('aria-hidden','true');
+ btn.append(number,make('span'),arrow);
+ btn.onclick=()=>{selected=i;renderCase()};
+ $('options').append(btn);
+ return btn;
+});
+function renderCase(){
+ choices.forEach((btn,i)=>{
+  btn.children[1].textContent=scenarios[i][lang].title;
+  btn.setAttribute('aria-pressed',String(i===selected));
+ });
+ const demo=scenarios[selected][lang];
+ $('exampleTitle').textContent=demo.heading;
+ $('before').setAttribute('aria-pressed',String(!mode));
+ $('after').setAttribute('aria-pressed',String(!!mode));
+ $('data').replaceChildren(...demo.values.map(([key,value])=>{
+  const item=make('div');
+  item.append(make('dt',key),make('dd',value));
+  return item;
+ }));
+ $('action').textContent=demo.modes[mode][0];
+ $('description').textContent=demo.modes[mode][1];
+}
+$('before').onclick=()=>{mode=0;renderCase()};
+$('after').onclick=()=>{mode=1;renderCase()};
+
+const controls=[
+ [['Persone coinvolte','People involved'],1,100,1,5,''],
+ [['Ore a settimana per persona','Weekly hours per person'],0,40,.5,8,' h'],
+ [['Costo aziendale orario','Hourly cost'],5,200,1,25,' €'],
+ [['Quota automatizzabile','Automatable share'],0,100,1,70,'%'],
+ [['Settimane di lavoro l’anno','Working weeks per year'],1,52,1,48,'']
+];
+
+function calculate([people,weekly,cost,share,weeks]){
+ const total=people*weekly*weeks;
+ const hours=total*share/100;
+ return {total,hours,value:Math.round(total*share*cost)/100,share};
+}
+const ranges=controls.map(([names,min,max,step,value],i)=>{
+ const block=make('div'), head=make('span'), input=make('input'), name=make('label'), out=make('strong');
+ block.className='slider';
+ head.className='spread';
+ Object.assign(input,{type:'range',id:'range'+i,min,max,step,value});
+ name.htmlFor=input.id;
+ out.setAttribute('aria-hidden','true');
+ head.append(name,out);
+ block.append(head,input);
+ $('ranges').append(block);
+ input.oninput=renderCalc;
+ return {name,input,out};
+});
+const readRanges=()=>ranges.map(r=>Number(r.input.value));
+const bars=Array.from({length:50},()=>make('i'));
+$('chart').append(...bars);
+function renderCalc(){
+ ranges.forEach(({name,input,out},i)=>{
+  name.textContent=controls[i][0][lang];
+  out.textContent=num(Number(input.value))+controls[i][5];
+  input.setAttribute('aria-valuetext',out.textContent);
+ });
+ const vals=readRanges();
+ const {total,hours,value,share}=calculate(vals);
+ const [p,h,c,,w]=vals;
+ $('value').classList.toggle('long',value>=1000000);
+ $('value').textContent=money(value);
+ $('hours').textContent=num(hours)+(lang?' hours freed per year':' ore recuperabili all’anno');
+ $('ratio').textContent=share+'% '+(lang?'of '+num(total)+' hours per year':'di '+num(total)+' ore annue');
+ bars.forEach((bar,i)=>{
+  const fraction=Math.min(100,Math.max(0,(share-2*i)*50));
+  bar.style.background='linear-gradient(to right,#e8c588 '+fraction+'%, var(--line) '+fraction+'%)';
+ });
+ $('math').textContent=num(p)+' × '+num(h)+' h × '+w+' × '+share+'% = '+num(hours)+' h. '+num(hours)+' h × '+money(c)+'/h = '+money(value)+'.';
+}
+$('reset').onclick=()=>{ranges.forEach(({input},i)=>input.value=controls[i][4]);renderCalc()};
+function context(){
+ const parts=[];
+ if(attachedCase!==null) parts.push(t('cases')+' · '+scenarios[attachedCase][lang].title);
+ if(attachedEstimate){
+  const [p,h,c,s,w]=attachedEstimate;
+  const {hours,value}=calculate(attachedEstimate);
+  parts.push((lang?'Example estimate':'Simulazione')+' · '+p+' × '+num(h)+' h × '+w+' × '+s+'% = '+num(hours)+' h × '+money(c)+'/h → '+money(value)+(lang?' gross per year':' lordi annui'));
+ }
+ return parts.join('\n');
+}
+function invalidate(){
+ $('preview').hidden=true;
+ $('brief').textContent='';
+ $('status').textContent='';
+ $('problem').setCustomValidity('');
+}
+function updateContext(){
+ invalidate();
+ $('attached').textContent=context();
+ $('summary').hidden=!context();
+}
+$('useEstimate').onclick=()=>{attachedEstimate=readRanges();updateContext()};
+$('useCase').onclick=()=>{attachedCase=selected;updateContext()};
+$('remove').onclick=()=>{attachedCase=attachedEstimate=null;updateContext();$('name').focus()};
+$('form').oninput=invalidate;
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ if(!$('problem').value.trim()){
+  $('problem').setCustomValidity(t('empty'));
+  $('problem').reportValidity();
+  return;
+ }
+ $('brief').textContent=[$('name').value.trim()+' <'+$('email').value.trim()+'>',$('problem').value.trim(),context()].filter(Boolean).join('\n\n');
+ $('preview').hidden=false;
+ $('brief').focus();
+};
+$('copy').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText($('brief').textContent);
+  $('status').textContent=t('copied');
+ }catch{
+  const range=document.createRange();
+  range.selectNodeContents($('brief'));
+  const selection=window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+  $('status').textContent=t('manual');
+ }
+};
+function render(){
+ document.documentElement.lang=lang?'en':'it';
+ document.querySelectorAll('[data-t]').forEach(node=>node.textContent=t(node.dataset.t));
+ $('lang').textContent=lang?'IT':'EN';
+ label($('lang'),lang?'Passa all’italiano':'Switch to English');
+ label($('menu'),t('menu'));
+ $('steps').replaceChildren(...steps.map(step=>{
+  const item=make('li');
+  item.append(make('h3',step[lang][0]),make('p',step[lang][1]));
+  return item;
+ }));
+ paintTheme();paintMotion();renderCase();renderCalc();updateContext();
+}
+$('lang').onclick=()=>{lang=1-lang;render()};
+render();
+</script>
+</body>
+</html>
